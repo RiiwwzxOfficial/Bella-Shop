@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>STORE PANEL PTERODACTYL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>⚡ STORE PANEL & VPS ⚡</h1>
+  <p>Murah • Cepat • Trusted</p>
+</header>
+
+<section class="container">
+
+  <!-- PANEL -->
+  <h2>📦 PANEL PTERODACTYL</h2>
+  <div class="card-container">
+    <div class="card">1GB - Rp1.500</div>
+    <div class="card">2GB - Rp2.500</div>
+    <div class="card">3GB - Rp3.500</div>
+    <div class="card">4GB - Rp4.500</div>
+    <div class="card">5GB - Rp5.500</div>
+    <div class="card">6GB - Rp6.500</div>
+    <div class="card">7GB - Rp7.500</div>
+    <div class="card">8GB - Rp8.500</div>
+    <div class="card">9GB - Rp9.500</div>
+    <div class="card highlight">UNLIMITED - Rp10.000</div>
+  </div>
+
+  <!-- ROLE -->
+  <h2>👑 ROLE PANEL</h2>
+  <div class="card-container">
+    <div class="card">Reseller - Rp2.000</div>
+    <div class="card">Admin - Rp5.000</div>
+    <div class="card">Partner - Rp8.000</div>
+    <div class="card">Owner - Rp12.000</div>
+    <div class="card highlight">CEO PANEL - Rp15.000</div>
+  </div>
+
+  <!-- VPS -->
+  <h2>🖥️ VPS</h2>
+  <div class="card-container">
+    <div class="card">4GB - Rp7.000</div>
+    <div class="card">6GB - Rp15.000</div>
+    <div class="card highlight">8GB - Rp25.000</div>
+  </div>
+
+  <!-- PAYMENT -->
+  <h2>💳 PAYMENT</h2>
+  <div class="payment">
+    <p><strong>DANA:</strong> 083825922898</p>
+    <p><strong>A/N:</strong> BELLA IMUTT</p>
+    <button onclick="copyDana()">Salin Nomor</button>
+  </div>
+
+  <!-- DASHBOARD -->
+  <h2>📊 DASHBOARD</h2>
+
+  <div class="dashboard">
+    <div class="box">
+      <h3>Total Order</h3>
+      <p id="totalOrder">0</p>
+    </div>
+
+    <div class="box">
+      <h3>Total Income</h3>
+      <p id="totalIncome">Rp0</p>
+    </div>
+  </div>
+
+  <h3>📋 Riwayat Order</h3>
+  <ul id="orderList"></ul>
+
+  <!-- FORM ORDER -->
+  <h3>🛒 Buat Order</h3>
+  <div class="payment">
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="text" id="produk" placeholder="Produk">
+    <input type="number" id="harga" placeholder="Harga">
+    <button onclick="tambahOrder()">Tambah Order</button>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 Store Panel - All Rights Reserved</p>
+</footer>
+
+<script>
+// COPY DANA
+function copyDana() {
+  navigator.clipboard.writeText("083825922898");
+  alert("Nomor DANA disalin!");
+}
+
+// DASHBOARD SYSTEM
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+function updateDashboard() {
+  let totalOrder = orders.length;
+  let totalIncome = orders.reduce((acc, o) => acc + Number(o.harga), 0);
+
+  document.getElementById("totalOrder").innerText = totalOrder;
+  document.getElementById("totalIncome").innerText = "Rp" + totalIncome;
+
+  let list = document.getElementById("orderList");
+  list.innerHTML = "";
+
+  orders.forEach((o, i) => {
+    let li = document.createElement("li");
+    li.innerHTML = `
+      ${o.nama} - ${o.produk} - Rp${o.harga}
+      <button onclick="hapusOrder(${i})">❌</button>
+    `;
+    list.appendChild(li);
+  });
+}
+
+function tambahOrder() {
+  let nama = document.getElementById("nama").value;
+  let produk = document.getElementById("produk").value;
+  let harga = document.getElementById("harga").value;
+
+  if (!nama || !produk || !harga) {
+    alert("Isi semua data!");
+    return;
+  }
+
+  orders.push({ nama, produk, harga });
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  updateDashboard();
+}
+
+function hapusOrder(index) {
+  orders.splice(index, 1);
+  localStorage.setItem("orders", JSON.stringify(orders));
+  updateDashboard();
+}
+
+// LOAD AWAL
+updateDashboard();
+</script>
+
+</body>
+</html>
